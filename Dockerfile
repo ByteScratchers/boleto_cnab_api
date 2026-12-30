@@ -1,4 +1,4 @@
-FROM alpine:latest
+FROM alpine:3.24
 LABEL org.opencontainers.image.authors="raphael.valyi@akretion.com"
 
 WORKDIR /usr/src/app
