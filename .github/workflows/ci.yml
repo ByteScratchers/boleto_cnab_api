@@ -11,6 +11,9 @@ on:
 jobs:
   build-boleto-cnab-api:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
       - name: Set up Docker Buildx
@@ -43,4 +46,4 @@ jobs:
           cache-from: type=local,src=/tmp/.buildx-cache
           cache-to: type=inline
           push: true
-        if: ${{ github.repository_owner == 'akretion' && github.ref == 'refs/heads/master' }}
+        if: ${{ (github.repository_owner == 'akretion' || github.repository == 'ByteScratchers/boleto_cnab_api') && github.ref == 'refs/heads/master' }}
