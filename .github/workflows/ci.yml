@@ -42,7 +42,7 @@ jobs:
           context: .
           file: Dockerfile
           tags: |
-            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/bytescratchers/boleto_cnab_api:latest
           cache-from: type=local,src=/tmp/.buildx-cache
           cache-to: type=inline
           push: true
